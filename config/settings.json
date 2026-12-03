@@ -1,0 +1,95 @@
+{
+  "source": {
+    "kaggle_dataset": "faviovaz/marketing-ab-testing",
+    "kaggle_files": [
+      "marketing_AB.csv"
+    ],
+    "raw_dir": "data/raw",
+    "file": "marketing_AB.csv",
+    "encoding": "utf-8"
+  },
+  "columns": {
+    "unit_id": "user id",
+    "group": "test group",
+    "outcome": "converted",
+    "exposure": "total ads",
+    "segments": {
+      "most_ads_day": "most ads day",
+      "most_ads_hour": "most ads hour"
+    }
+  },
+  "groups": {
+    "control": "psa",
+    "treatment": "ad"
+  },
+  "outcome_true_values": [
+    "true",
+    "1",
+    "yes",
+    "y",
+    "t"
+  ],
+  "outcome_false_values": [
+    "false",
+    "0",
+    "no",
+    "n",
+    "f"
+  ],
+  "design": {
+    "planned_allocation": {
+      "control": 0.04,
+      "treatment": 0.96
+    },
+    "planned_allocation_note": "Dataset description: the majority are shown ads, a small portion a PSA. Exact plan not published \u2014 4/96 assumed; change here if known.",
+    "alpha": 0.05,
+    "srm_alpha": 0.001,
+    "target_power": 0.8,
+    "two_sided": true,
+    "bootstrap_iterations": 2000,
+    "random_seed": 42,
+    "balance_max_cramers_v": 0.05
+  },
+  "segments": {
+    "ordered_levels": {
+      "most_ads_day": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
+    },
+    "numeric_bins": {
+      "most_ads_hour": {
+        "edges": [
+          0,
+          6,
+          12,
+          18,
+          24
+        ],
+        "labels": [
+          "00-05",
+          "06-11",
+          "12-17",
+          "18-23"
+        ]
+      }
+    },
+    "min_users_per_cell": 200,
+    "fdr_method": "fdr_bh",
+    "pre_assignment": false,
+    "note": "'most ads day/hour' are derived from the impressions each user received, i.e. measured after assignment; segment lifts are exploratory and need a follow-up test before targeting."
+  },
+  "exposure_analysis": {
+    "quantile_bins": 10,
+    "note": "exposure is measured after assignment \u2014 descriptive only, not causal"
+  },
+  "business": {
+    "value_per_conversion": null,
+    "currency": ""
+  }
+}

@@ -1,0 +1,8 @@
+check,rows,detail
+rows read,588101,
+rows with unknown group label,0,
+rows with unparseable outcome,0,
+duplicate unit rows (same group),0,kept first
+units assigned to BOTH groups,0,removed (contaminated)
+negative/unparseable exposure,0,set to null
+rows analysed,588101,

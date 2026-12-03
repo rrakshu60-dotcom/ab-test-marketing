@@ -1,0 +1,55 @@
+{
+  "srm": {
+    "observed_control_share": 0.039999931984472055,
+    "planned_control_share": 0.04,
+    "chi2": 7.084950828432072e-08,
+    "p_value": 0.9997876225135022
+  },
+  "test": {
+    "control_rate": 0.01785410644448223,
+    "treatment_rate": 0.025546559636683747,
+    "abs_diff": 0.007692453192201517,
+    "abs_ci": [
+      0.0059509324316110055,
+      0.009433973952792028
+    ],
+    "rel_lift": 0.4308506402222583,
+    "rel_ci": [
+      0.2996965810628216,
+      0.5752396247362963
+    ],
+    "z": 7.3700781265454145,
+    "p_value": 1.7052807161559727e-13
+  },
+  "chi_fisher": {
+    "chi2": 54.318051591383124,
+    "p_chi2": 1.7052807161560133e-13,
+    "p_fisher": 1.0470720577954195e-14
+  },
+  "bayes": {
+    "p_treatment_better": 1.0,
+    "expected_loss_ship_treatment": 0.0,
+    "expected_loss_ship_control": 0.007653033208711131,
+    "lift_credible_95": [
+      0.29946339987561527,
+      0.5750429397843149
+    ]
+  },
+  "power": {
+    "cohens_h": 0.053002578606030915,
+    "achieved_power": 0.9999999990438161,
+    "mde_abs": 0.002552344756625125,
+    "mde_rel": 0.14295561441630822,
+    "n_per_arm_balanced": 5588,
+    "total_n_balanced": 11176,
+    "total_n_current_ratio": 72775
+  },
+  "decision": {
+    "verdict": "SHIP treatment",
+    "reason": "treatment converts better (p=1.7e-13), CI excludes 0, P(better)=1.000"
+  },
+  "bootstrap_ci": [
+    0.005984755525107511,
+    0.009428490436595717
+  ]
+}

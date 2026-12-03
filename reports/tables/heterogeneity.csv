@@ -1,0 +1,3 @@
+segment,lr_stat,dof,p_value,levels_used,converged
+most_ads_day,16.219545654341346,6,0.0126228509381379,7,True
+most_ads_hour,2.910702593973838,2,0.2333183854568004,3,True
