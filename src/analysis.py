@@ -59,7 +59,7 @@ def report_md(r: dict, cfg: Config) -> str:
     g, d = cfg.s["groups"], cfg.design
     s, t, srm, b, pw = r["summary"], r["test"], r["srm"], r["bayes"], r["power"]
     lvl = int((1 - d["alpha"]) * 100)
-    L = ["# A/B test readout (auto-generated)", "",
+    L = ["# A/B test readout", "",
          f"_Source: Kaggle `{cfg.s['source']['kaggle_dataset']}` · control = **{g['control']}**, treatment = **{g['treatment']}** · "
          f"α = {d['alpha']}, SRM α = {d['srm_alpha']}._", "",
          f"## Decision: **{r['decision']['verdict']}**", "", r["decision"]["reason"] + ".", "",
@@ -99,8 +99,9 @@ def report_md(r: dict, cfg: Config) -> str:
     for row in r["log"].itertuples():
         if row.check not in ("rows read", "rows analysed") and row.rows:
             L.append(f"- Data integrity: {row.check}: {row.rows:,} {('(' + row.detail + ')') if row.detail else ''}")
-    L.append(f"- Integrity summary: {int(r['log'].query('check == \"rows read\"').rows.iloc[0]):,} rows read → "
-             f"{int(r['log'].query('check == \"rows analysed\"').rows.iloc[0]):,} analysed.")
+    log_rows = r["log"].set_index("check")["rows"]
+    L.append(f"- Integrity summary: {int(log_rows['rows read']):,} rows read → "
+             f"{int(log_rows['rows analysed']):,} analysed.")
     L += ["", "## 3. Power and design", "",
           f"- Minimum detectable effect at {d['target_power']:.0%} power with this allocation and sample: **{pw['mde_abs'] * 100:.3f} pp** "
           f"({pw['mde_rel'] * 100:.1f}% relative) — the observed effect is {abs(t['abs_diff']) / pw['mde_abs']:.1f}× the MDE.",

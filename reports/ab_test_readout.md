@@ -1,4 +1,4 @@
-# A/B test readout (auto-generated)
+# A/B test readout
 
 _Source: Kaggle `faviovaz/marketing-ab-testing` · control = **psa**, treatment = **ad** · α = 0.05, SRM α = 0.001._
 
